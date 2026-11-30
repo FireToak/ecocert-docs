@@ -20,16 +20,16 @@ description: Déploiement de Teleport avec génération automatique de configura
 
 - [1. Sommaire](#1-sommaire)
 - [2. Contexte](#2-contexte)
-- [3. Préparation du système](#3-préparation-du-système)
+- [3. Préparation du système](#3-preparation-du-systeme)
 - [4. Installation du binaire Teleport](#4-installation-du-binaire-teleport)
-- [5. Configuration automatisée de Teleport](#5-configuration-automatisée-de-teleport)
+- [5. Configuration automatisée de Teleport](#5-configuration-automatisee-de-teleport)
 - [6. Initialisation et post-configuration](#6-initialisation-et-post-configuration)
 
 ## 2. Contexte
 
 Déploiement du service Teleport jouant le rôle de Bastion d'infrastructure pour l'environnement ECOCERT. Ce composant centralise, sécurise et audite les accès aux ressources (serveurs, bases de données, clusters Kubernetes). Il est intégré à l'infrastructure PKI interne (Step-CA) afin d'automatiser le provisionnement et le renouvellement de ses certificats TLS via le protocole ACME, garantissant ainsi un chiffrement de bout en bout sans aucune intervention manuelle.
 
-## 3. Préparation du système
+## 3. Préparation du système {#3-preparation-du-systeme}
 
 3.1. **Mise à jour des dépôts et des paquets.** Il est impératif de s'assurer que le système Debian dispose des derniers correctifs de sécurité avant d'installer un composant de sécurité critique tel qu'un bastion.
 
@@ -64,7 +64,7 @@ teleport version
 > La sortie de la commande doit ressembler à :
 > `Teleport v18.11.10 git:v18.11.10-0-g3e50964c go1.26.10`
 
-## 5. Configuration automatisée de Teleport
+## 5. Configuration automatisée de Teleport {#5-configuration-automatisee-de-teleport}
 
 5.1. **Génération du fichier de configuration principal.** Création du fichier `/etc/teleport.yaml`. Les blocs de configuration statiques pour les certificats HTTPS ont été remplacés par une configuration ACME afin de s'interfacer automatiquement avec l'autorité de certification interne Step-CA.
 
