@@ -1,0 +1,11 @@
+kind: role
+version: v8
+metadata:
+  name: grp-admin-windows-prd
+spec:
+  allow:
+    windows_desktop_logins:
+      - "{{internal.logins}}"
+    windows_desktop_labels:
+      service: "windows"
+      environnement: "prd"
