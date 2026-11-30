@@ -1,8 +1,8 @@
 ---
-description: Procédure générique de création, d'assignation de rôles et d'activation d'un utilisateur local sur Teleport via Web UI et CLI.
+description: Procédure générique de création, d'assignation de rôles et d'activation des utilisateurs sur Teleport via Web UI et CLI.
 ---
 
-# Création et gestion d'un utilisateur sur Teleport
+# Création et gestion des utilisateurs sur Teleport
 
 ![Bannière ECOCERT](https://ecocert.bts.loutik.fr/assets/banniere_ecocert.png)
 
@@ -20,11 +20,11 @@ description: Procédure générique de création, d'assignation de rôles et d'a
 
 - [1. Sommaire](#1-sommaire)
 - [2. Contexte](#2-contexte)
-- [3. Convention de nommage et prérequis](#3-convention-de-nommage-et-prerequis)
-- [4. Création d'un utilisateur via l'interface graphique (Web UI)](#4-creation-dun-utilisateur-via-linterface-graphique-web-ui)
-- [5. Création d'un utilisateur via la ligne de commande (CLI `tctl`)](#5-creation-dun-utilisateur-via-la-ligne-de-commande-cli-tctl)
-- [6. Activation du compte (Onboarding)](#6-activation-du-compte-onboarding)
-- [7. Vérification et validation](#7-verification-et-validation)
+- [3. Convention de nommage et prérequis](#3-prerequis)
+- [4. Création d'un utilisateur via l'interface graphique](#4-creation-dun-utilisateur-via-linterface-graphique)
+- [5. Création d'un utilisateur via la ligne de commande](#5-creation-dun-utilisateur-via-la-ligne-de-commande)
+- [6. Activation du compte](#6-activation-du-compte)
+- [7. Vérification et validation](#7-verification)
 
 ## 2. Contexte
 
@@ -32,7 +32,7 @@ Teleport impose une authentification nominative et forte (mot de passe + MFA) po
 
 Cette procédure détaille la création d'un utilisateur local via l'interface Web et via l'outil CLI `tctl`, ainsi que l'étape d'activation initiale du compte.
 
-## 3. Convention de nommage et prérequis {#3-convention-de-nommage-et-prerequis}
+## 3. Prérequis {#3-prerequis}
 
 Chaque utilisateur doit respecter la convention de nommage nominative suivante afin d'assurer la correspondance avec les comptes Active Directory (Windows) et les comptes Linux éphémères (Debian).
 
@@ -45,7 +45,7 @@ Chaque utilisateur doit respecter la convention de nommage nominative suivante a
 > [!warning] Correspondance `logins` et Active Directory
 > Le trait `logins` défini sur l'utilisateur Teleport doit correspondre **exactement** à son identifiant Active Directory (SAMAccountName) pour que la connexion RDP Windows fonctionne via `{{internal.logins}}`.
 
-## 4. Création d'un utilisateur via l'interface graphique (Web UI) {#4-creation-dun-utilisateur-via-linterface-graphique-web-ui}
+## 4. Création d'un utilisateur via l'interface graphique {#4-creation-dun-utilisateur-via-linterface-graphique}
 
 4.1. **Accéder au menu de gestion des utilisateurs.** Connectez-vous à l'interface Web de Teleport avec un compte disposant du rôle `editor`. Dans le menu latéral gauche, naviguez vers **Zero Trust Access** > **Users**.
 
@@ -66,7 +66,7 @@ Chaque utilisateur doit respecter la convention de nommage nominative suivante a
 > [!note] Validité du lien d'invitation
 > Le lien d'invitation généré par Teleport est à usage unique et expire automatiquement au bout d'une heure.
 
-## 5. Création d'un utilisateur via la ligne de commande (CLI `tctl`) {#5-creation-dun-utilisateur-via-la-ligne-de-commande-cli-tctl}
+## 5. Création d'un utilisateur via la ligne de commande {#5-creation-dun-utilisateur-via-la-ligne-de-commande}
 
 Cette méthode est recommandée pour l'automatisation ou la création rapide depuis le serveur Auth Teleport.
 
@@ -97,7 +97,7 @@ tctl users reset louis.medo
 
 - `users reset <nom>` : Invalide les anciens jetons et génère une nouvelle URL d'initialisation de mot de passe et MFA.
 
-## 6. Activation du compte (Onboarding) {#6-activation-du-compte-onboarding}
+## 6. Activation du compte {#6-activation-du-compte}
 
 6.1. **Ouvrir le lien d'invitation.** L'utilisateur ouvre l'URL transmise dans son navigateur Web et clique sur **Get Started**.
 
@@ -109,7 +109,7 @@ tctl users reset louis.medo
 
 ![Configuration du MFA](./assets/creation-utilisateur-teleport/06-capture-teleport-onboarding-mfa.png)
 
-## 7. Vérification et validation {#7-verification-et-validation}
+## 7. Vérification {#7-verification}
 
 7.1. **Lister les utilisateurs enregistrés.** Vérifiez que le compte apparaît bien dans le cluster avec les bons rôles et le bon trait `logins`.
 

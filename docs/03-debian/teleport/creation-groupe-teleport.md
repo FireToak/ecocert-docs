@@ -2,7 +2,7 @@
 description: Procédure générique de création et gestion des rôles (groupes utilisateurs) RBAC sur Teleport via interface graphique et fichiers YAML.
 ---
 
-# Gestion des groupes utilisateurs (Rôles RBAC) sur Teleport
+# Création et gestion des groupes utilisateurs sur Teleport
 
 ![Bannière ECOCERT](https://ecocert.bts.loutik.fr/assets/banniere_ecocert.png)
 
@@ -21,8 +21,8 @@ description: Procédure générique de création et gestion des rôles (groupes 
 - [1. Sommaire](#1-sommaire)
 - [2. Contexte](#2-contexte)
 - [3. Matrice des labels et profils](#3-matrice-des-labels-et-profils)
-- [4. Création des groupes via l'interface graphique (Web UI)](#4-creation-des-groupes-via-linterface-graphique-web-ui)
-- [5. Création des groupes via fichiers YAML (IaC)](#5-creation-des-groupes-via-fichiers-yaml-iac)
+- [4. Création des groupes via l'interface graphique](#4-creation-des-groupes-via-linterface-graphique)
+- [5. Création des groupes via fichiers YAML](#5-creation-des-groupes-via-fichiers-yaml)
 - [6. Vérification et validation](#6-verification-et-validation)
 
 ## 2. Contexte
@@ -46,7 +46,7 @@ L'attribution des droits s'appuie sur la convention de nommage suivante, appliqu
 > [!warning] Sensibilité à la casse
 > Les noms de comptes nominatifs (`{{internal.logins}}`) et les valeurs de labels (`service`, `environnement`) sont sensibles à la casse. Toute erreur empêchera l'ouverture de session SSH/RDP.
 
-## 4. Création des groupes via l'interface graphique (Web UI) {#4-creation-des-groupes-via-linterface-graphique-web-ui}
+## 4. Création des groupes via l'interface graphique {#4-creation-des-groupes-via-linterface-graphique}
 
 4.1. **Accéder au menu de gestion des rôles.** Connectez-vous à l'interface Web de Teleport avec un compte disposant du rôle `editor` ou `access`. Dans le menu latéral gauche, naviguez vers **Zero Trust Access** > **Roles**.
 
@@ -89,7 +89,7 @@ spec:
 
 ![Assignation du rôle à un utilisateur](./assets/creation-groupe-teleport/05-capture-teleport-assign-user-role.png)
 
-## 5. Création des groupes via fichiers YAML (IaC) {#5-creation-des-groupes-via-fichiers-yaml-iac}
+## 5. Création des groupes via fichiers YAML {#5-creation-des-groupes-via-fichiers-yaml}
 
 Cette méthode est recommandée pour la mise en production afin de versionner les règles RBAC dans un dépôt Git et garantir l'idempotence des déploiements.
 

@@ -2,7 +2,7 @@
 description: Procédure générique d'installation et d'enregistrement d'un serveur Debian sur le bastion Teleport via l'interface graphique.
 ---
 
-# Intégration d'un serveur Debian sur Teleport (Agent SSH)
+# Intégration d'un serveur Debian sur Teleport
 
 ![Bannière ECOCERT](https://ecocert.bts.loutik.fr/assets/banniere_ecocert.png)
 
