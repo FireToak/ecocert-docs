@@ -298,6 +298,7 @@ interface Vlan81
  description WIFI-VISITEURS
  ip address 192.168.4.126 255.255.255.224
  ip helper-address 172.16.54.2
+ ip access-group ACL_WIFI_VISITEURS_IN in
  no shutdown
 !
 interface Vlan84
@@ -316,6 +317,23 @@ ip http secure-server
 ip route 0.0.0.0 0.0.0.0 192.168.14.254
 ip ssh time-out 60
 ip ssh version 2
+!
+ip access-list extended ACL_WIFI_VISITEURS_IN
+ remark DHCP - demande initiale des clients
+ permit udp any eq bootpc any eq bootps
+ remark DNS vers ADECOCERT et DNS01
+ permit udp 192.168.4.96 0.0.0.31 host 172.16.54.1 eq domain
+ permit udp 192.168.4.96 0.0.0.31 host 172.16.54.51 eq domain
+ permit tcp 192.168.4.96 0.0.0.31 host 172.16.54.1 eq domain
+ permit tcp 192.168.4.96 0.0.0.31 host 172.16.54.51 eq domain
+ remark Acces HTTPS au portail Stormshield
+ permit tcp 192.168.4.96 0.0.0.31 host 192.168.14.254 eq 443
+ remark Blocage des reseaux prives internes
+ deny   ip 192.168.4.96 0.0.0.31 10.0.0.0 0.255.255.255
+ deny   ip 192.168.4.96 0.0.0.31 172.16.0.0 0.15.255.255
+ deny   ip 192.168.4.96 0.0.0.31 192.168.0.0 0.0.255.255
+ remark Transit des autres destinations vers le Stormshield
+ permit ip 192.168.4.96 0.0.0.31 any
 !
 !
 !
