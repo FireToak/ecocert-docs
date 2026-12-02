@@ -51,76 +51,64 @@ interface GigabitEthernet1/0/1
  description SERVEURS
  switchport access vlan 54
  switchport mode access
- no shutdown
 !
 interface GigabitEthernet1/0/2
  description SERVEURS
  switchport access vlan 54
  switchport mode access
- no shutdown
 !
 interface GigabitEthernet1/0/3
  description SERVEURS
  switchport access vlan 54
  switchport mode access
- no shutdown
 !
 interface GigabitEthernet1/0/4
  description SERVEURS
  switchport access vlan 54
  switchport mode access
- no shutdown
 !
 interface GigabitEthernet1/0/5
  description SERVEURS
  switchport access vlan 54
  switchport mode access
- no shutdown
 !
 interface GigabitEthernet1/0/6
  description SERVEURS
  switchport access vlan 54
  switchport mode access
- no shutdown
 !
 interface GigabitEthernet1/0/7
  description PKI
  switchport access vlan 84
  switchport mode access
- no shutdown
 !
 interface GigabitEthernet1/0/8
  description SERVEURS
  switchport access vlan 54
  switchport mode access
- no shutdown
 !
 interface GigabitEthernet1/0/9
  description SERVEURS
  switchport access vlan 54
  switchport mode access
- no shutdown
 !
 interface GigabitEthernet1/0/10
  description SERVEURS
  switchport access vlan 54
  switchport mode access
- no shutdown
 !
 interface GigabitEthernet1/0/11
  description BASTION
  switchport access vlan 85
  switchport mode access
- no shutdown
 !
 interface GigabitEthernet1/0/12
  description SERVEURS
  switchport access vlan 54
  switchport mode access
- no shutdown
 !
 interface GigabitEthernet1/0/13
-!         
+!
 interface GigabitEthernet1/0/14
 !
 interface GigabitEthernet1/0/15
@@ -141,20 +129,17 @@ interface GigabitEthernet1/0/22
  description INTER-CO COMMUTATEUR L3
  switchport trunk allowed vlan 11,21,31,41,61,71,81
  switchport mode trunk
- no shutdown
 !
 interface GigabitEthernet1/0/23
  description BORNE WIFI UBIQUITI
  switchport trunk native vlan 54
  switchport trunk allowed vlan 54,71,81
  switchport mode trunk
- no shutdown
 !
 interface GigabitEthernet1/0/24
  description INTER-CO ROUTEUR STORMSHIELD
  switchport access vlan 14
  switchport mode access
- no shutdown
 !
 interface GigabitEthernet1/1/1
 !
@@ -171,58 +156,49 @@ interface Vlan11
  description ADMINISTRATION
  ip address 192.168.4.62 255.255.255.192
  ip helper-address 172.16.54.2
- no shutdown
 !
 interface Vlan14
  description INTER-CO
  ip address 192.168.14.253 255.255.255.248
- no shutdown
 !
 interface Vlan21
  description CERTIFICATION
  ip address 192.168.4.94 255.255.255.224
  ip helper-address 172.16.54.2
- no shutdown
 !
 interface Vlan31
  description REFERENTIELS
  ip address 192.168.4.190 255.255.255.224
  ip helper-address 172.16.54.2
- no shutdown
 !
 interface Vlan41
  description FORMA PRO
  ip address 192.168.4.222 255.255.255.240
  ip helper-address 172.16.54.2
- no shutdown
 !
 interface Vlan54
  description SERVEURS
  ip address 172.16.54.253 255.255.255.0
- no shutdown
 !
 interface Vlan61
  description EXP TECH CONSEIL
  ip address 192.168.4.158 255.255.255.224
  ip helper-address 172.16.54.2
- no shutdown
 !
 interface Vlan71
  description TECHNIQUES
  ip address 192.168.4.206 255.255.255.240
  ip helper-address 172.16.54.2
- no shutdown
 !
 interface Vlan81
  description WIFI-VISITEURS
  ip address 192.168.4.126 255.255.255.224
  ip helper-address 172.16.54.2
- no shutdown
+ ip access-group ACL_WIFI_VISITEURS_IN in
 !
 interface Vlan84
  description PKI
  ip address 10.0.84.254 255.255.255.0
- no shutdown
 !
 interface Vlan85
  description BASTION
@@ -251,6 +227,22 @@ ip access-list extended ACL-VLAN85-BASTION-IN
  50 deny   ip 10.0.85.0 0.0.0.255 object-group RFC1918
  60 remark [ ACCES INTERNET ]
  60 permit ip 10.0.85.0 0.0.0.255 any
+ip access-list extended ACL_WIFI_VISITEURS_IN
+ 10 remark DHCP - demande initiale des clients
+ 10 permit udp any eq bootpc any eq bootps
+ 20 remark DNS vers ADECOCERT
+ 20 permit udp 192.168.4.96 0.0.0.31 host 172.16.54.1 eq domain
+ 25 permit udp 192.168.4.96 0.0.0.31 host 172.16.54.51 eq domain
+ 30 permit tcp 192.168.4.96 0.0.0.31 host 172.16.54.1 eq domain
+ 35 permit tcp 192.168.4.96 0.0.0.31 host 172.16.54.51 eq domain
+ 40 remark Acces HTTPS au portail Stormshield
+ 40 permit tcp 192.168.4.96 0.0.0.31 host 192.168.14.254 eq 443
+ 50 remark Blocage des reseaux prives internes
+ 50 deny   ip 192.168.4.96 0.0.0.31 10.0.0.0 0.255.255.255
+ 60 deny   ip 192.168.4.96 0.0.0.31 172.16.0.0 0.15.255.255
+ 70 deny   ip 192.168.4.96 0.0.0.31 192.168.0.0 0.0.255.255
+ 80 remark Transit des autres destinations vers le Stormshield
+ 80 permit ip 192.168.4.96 0.0.0.31 any
 !
 !
 control-plane
