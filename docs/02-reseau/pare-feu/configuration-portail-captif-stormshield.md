@@ -11,8 +11,10 @@ description: Configuration et déploiement du portail captif visiteurs sur pare-
 > [!note] "Informations"
 >
 > - **Auteur :** Amine KADA
-> - **Date :** 30/11/2026
+> - **Date :** 16/11/2026
+> - **Dernière mise à jour :** 10/12/2026
 > - **Domaine :** Réseau / Pare-feu
+> - **Équipement cible :** Stormshield Network Security (SNS v4.8.15)
 
 ---
 
@@ -44,7 +46,7 @@ Afin de sécuriser l'accès à Internet et de satisfaire aux obligations légale
 > [!info] "État d'avancement du déploiement (30/11/2026)"
 > - **Raccordement LDAPS (Validé) :** L'autorité racine `ECOCERT-CA` est importée sur SNS 4.8.15 et la liaison LDAPS (TCP 636) est opérationnelle avec le contrôleur `ADECOCERT` (validée avec le compte `Administrateur` au format de DN relatif `CN=Administrateur,CN=Users`).
 > - **Isolation VLAN 81 sur `ec-sw-c1` (Validé) :** L'ACL `ACL_WIFI_VISITEURS_IN` est appliquée en entrée sur `Vlan81` (avec autorisation DNS vers `172.16.54.1` et `172.16.54.51` et blocage vérifié des réseaux RFC 1918).
-> - **Mise à jour du 10/12/2026 :** portail ouvert automatiquement, authentification réussie avant changement du nom de redirection, certificat `stormshield.ecocert4.fr` importé et redirection par nom observée. La confiance de `ECOCERT-CA` sur le Mac et la recette complète après changement restent à traiter. Le passage au compte `svc-stormshield-ldap` reste à valider sur Stormshield.
+> - **Mise à jour du 10/12/2026 :** portail ouvert automatiquement et authentification réussie ; le certificat `stormshield.ecocert4.fr` est importé et la redirection par nom observée. La confiance de `ECOCERT-CA` sur le Mac et la recette complète après changement restent à traiter. Finaliser et recetter la bascule vers `svc-stormshield-ldap`, le profil du portail captif, les règles de filtrage Stormshield et les tests clients restants.
 
 <a id="3-controles-prealables-et-matrice-dadressage"></a>
 ## 3. Contrôles préalables et matrice d'adressage
@@ -236,7 +238,6 @@ sequenceDiagram
 
 > [!warning] "Mise à jour de la recette"
 > La grille historique ci-dessous reflète l’état documenté lors de sa rédaction. Pour le certificat et la redirection du 10/12/2026, utiliser la [recette complémentaire](recettes/recette-certificat-portail-visiteurs.md), qui distingue les tests observés et ceux restant à réaliser.
-
 ### Grille d'évaluation de conformité
 
 | Réf. | Point de contrôle | Condition de test | Résultat attendu | Statut |

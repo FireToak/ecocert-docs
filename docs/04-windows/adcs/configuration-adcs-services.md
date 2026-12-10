@@ -47,7 +47,7 @@ Elle a pour rôles prioritaires :
 | **Parc Postes et Serveurs** | Machines clientes | Inscription automatique d'un certificat d'ordinateur pour l'authentification réseau |
 
 > [!important] "Séparation des autorités PKI"
-> La PKI **step-ca** (`pki.ecocert4.fr`) et l’autorité **AD CS** `ECOCERT-CA` sont distinctes. Step-ca fournit notamment des certificats ACME ; AD CS sert l’Active Directory et a aussi délivré les certificats HTTPS dédiés de `glpi.ecocert4.fr` et `stormshield.ecocert4.fr`. Déterminer l’autorité utilisée service par service avant toute modification ou renouvellement.
+> La PKI **step-ca** (`pki.ecocert4.fr`) et l’autorité **AD CS** `ECOCERT-CA` sont distinctes. Step-ca fournit notamment les certificats ACME des services Linux/Web ; AD CS sert l’Active Directory et a aussi délivré les certificats HTTPS dédiés de `glpi.ecocert4.fr` et `stormshield.ecocert4.fr`. Déterminer l’autorité utilisée service par service avant toute modification ou renouvellement.
 
 <a id="3-validation-de-la-chaine-de-certification-et-de-la-revocation"></a>
 ## 3. Validation de la chaîne de certification et de la révocation

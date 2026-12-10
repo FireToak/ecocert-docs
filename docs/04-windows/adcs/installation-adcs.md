@@ -45,7 +45,7 @@ Hébergée sur le serveur **Windows Server 2025 Standard en mode Server Core** n
 | **Nom de l'Autorité (CA Name)** | `ECOCERT-CA` | Autorité Racine d'Entreprise en ligne (*Enterprise Root CA*) |
 
 > [!warning] "Coexistence avec la PKI step-ca"
-> L'infrastructure ECOCERT dispose également d'une autorité de certification distincte basée sur **step-ca** (`pki.ecocert4.fr`, VLAN 84). Les deux autorités sont distinctes : **step-ca** fournit notamment des certificats via ACME ; **AD CS** prend en charge le domaine Windows, LDAPS et des certificats de services. Les certificats HTTPS de GLPI et du portail Stormshield ont été délivrés par `ECOCERT-CA` le 10/12/2026. Vérifier l’autorité prévue pour chaque service avant son renouvellement.
+> L'infrastructure ECOCERT dispose également d'une autorité de certification distincte basée sur **step-ca** (`pki.ecocert4.fr`, VLAN 84). **step-ca** fournit notamment les certificats ACME des services Linux/Web ; **AD CS** prend en charge l'infrastructure Windows, LDAPS et l'inscription automatique Active Directory, et a délivré les certificats HTTPS de GLPI et du portail Stormshield le 10/12/2026. Vérifier l’autorité prévue pour chaque service avant son renouvellement.
 
 Avant de débuter le déploiement, exécuter les vérifications préliminaires sur le contrôleur de domaine ou un poste d'administration :
 
