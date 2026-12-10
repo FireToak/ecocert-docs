@@ -14,7 +14,7 @@
 
 ## 1. Contexte du test
 
-La recette vérifie l'autorité `ECOCERT-CA` sur `ADCS` (`172.16.54.3`), le certificat LDAPS du contrôleur `ADECOCERT` (`172.16.54.1`), l'inscription des postes et la connexion GLPI (`172.16.54.40`). La racine AD CS possède l'empreinte `DCB66D6E01ABAF7EEA1421B2890C30311168AEEF`. Son certificat est différent du certificat serveur LDAPS et des certificats individuels des postes.
+La recette vérifie l'autorité `ECOCERT-CA` sur `ADCS` (`10.0.84.2`), le certificat LDAPS du contrôleur `ADECOCERT` (`172.16.54.1`), l'inscription des postes et la connexion GLPI (`172.16.54.40`). La racine AD CS possède l'empreinte `DCB66D6E01ABAF7EEA1421B2890C30311168AEEF`. Son certificat est différent du certificat serveur LDAPS et des certificats individuels des postes.
 
 Les contrôles ci-dessous reproduisent les tests d'exploitation. Les constats du 17/11/2026 sont indiqués uniquement lorsqu'ils ont été observés ; les autres cases restent à compléter après exécution.
 
