@@ -21,8 +21,8 @@ description: Procédure d'enrôlement de serveurs Windows Active Directory avec 
 - [1. Sommaire](#1-sommaire)
 - [2. Contexte](#2-contexte)
 - [3. Exportation de la CA Teleport](#3-exportation-de-la-ca-teleport)
-- [4. Préparation de l'Active Directory (ADDS)](#4-préparation-de-lactive-directory-adds)
-- [5. Exportation du certificat de l'autorité ADCS](#5-exportation-du-certificat-de-lautorité-adcs)
+- [4. Préparation de l'Active Directory (ADDS)](#4-preparation-de-lactive-directory-adds)
+- [5. Exportation du certificat de l'autorité ADCS](#5-exportation-du-certificat-de-lautorite-adcs)
 - [6. Configuration du Windows Desktop Service sur Debian](#6-configuration-du-windows-desktop-service-sur-debian)
 - [7. Configuration RBAC et validation](#7-configuration-rbac-et-validation)
 
@@ -53,7 +53,7 @@ sudo tctl auth export --type=windows > teleport.cer
 - `--type=windows` : Formate le certificat de l'autorité utilisateur (User CA) au format compatible Windows/AD.
 - `> teleport.cer` : Redirige la sortie vers un fichier local à transférer ensuite sur le contrôleur de domaine.
 
-## 4. Préparation de l'Active Directory (ADDS)
+## 4. Préparation de l'Active Directory (ADDS) {#4-preparation-de-lactive-directory-adds}
 
 4.1. **Créer le compte de service dédié et récupérer son SID.** Exécutez ces commandes PowerShell sur le contrôleur de domaine (ADDS) pour créer un compte à privilèges minimaux utilisé par Teleport pour les requêtes LDAP.
 
@@ -115,7 +115,7 @@ gpupdate.exe /force
 
 - `gpupdate.exe /force` : Réapplique immédiatement l'ensemble des stratégies de groupe sans attendre le cycle de rafraîchissement AD.
 
-## 5. Exportation du certificat de l'autorité ADCS
+## 5. Exportation du certificat de l'autorité ADCS {#5-exportation-du-certificat-de-lautorite-adcs}
 
 > [!note] Serveur cible
 > Cette commande peut être exécutée directement depuis le contrôleur de domaine (ADDS) en ciblant l'autorité ADCS distante via l'option `-config -`, ou localement sur le serveur ADCS.
