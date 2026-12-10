@@ -208,7 +208,7 @@ sudo tctl desktop ls
 sudo journalctl -u teleport -n 100 --no-pager | grep -iE "crl|ldap|insufficient"
 ```
 
-- `tctl get desktops` : Liste les serveurs Windows découverts via LDAPS par le service Windows Desktop.
+- `tctl desktop ls` : Liste les serveurs Windows découverts via LDAPS par le service Windows Desktop.
 - `journalctl -u teleport -n 100` : Affiche les 100 dernières lignes de journaux du service Teleport.
 - `grep -iE "crl|ldap|insufficient"` : Recherche sans distinction de casse (`-i`) les événements liés à LDAP, la CRL ou d'éventuelles erreurs `Insufficient Access Rights` (`-E` regex étendue).
 
