@@ -37,15 +37,15 @@ Hébergée sur le serveur **Windows Server 2025 Standard en mode Server Core** n
 | Paramètre | Valeur | Description |
 | :--- | :--- | :--- |
 | **Nom d'hôte (NetBIOS / FQDN)** | `ADCS` / `adcs.local.ecocert4.fr` | Serveur dédié aux services de certificats |
-| **Adresse IPv4 statique** | `172.16.54.3/24` | VLAN 54 Serveurs |
-| **Passerelle par défaut** | `172.16.54.253` | SVI VLAN 54 sur le switch L3 Cisco (`ec-sw-c1`) |
+| **Adresse IPv4 statique** | `10.0.84.2/24` | VLAN 84 PKI |
+| **Passerelle par défaut** | `10.0.84.254` | SVI VLAN 84 sur le switch L3 Cisco (`ec-sw-c1`) |
 | **Serveur DNS principal** | `172.16.54.1` | Contrôleur de domaine `ADECOCERT` |
 | **Domaine Active Directory** | `local.ecocert4.fr` | Domaine racine de l'entreprise |
 | **Contrôleur de domaine (DC)** | `adecocert.local.ecocert4.fr` (`172.16.54.1`) | Rôles AD DS et DNS intégrés |
 | **Nom de l'Autorité (CA Name)** | `ECOCERT-CA` | Autorité Racine d'Entreprise en ligne (*Enterprise Root CA*) |
 
 > [!warning] "Coexistence avec la PKI step-ca"
-> L'infrastructure ECOCERT dispose également d'une autorité de certification distincte basée sur **step-ca** (`pki.ecocert4.fr`, VLAN 84). L'autorité AD CS ne remplace pas cette dernière : **step-ca** est réservée à l'émission de certificats ACME pour les services Linux/Web, tandis qu'**AD CS** prend en charge l'infrastructure Windows, LDAPS et l'inscription automatique Active Directory.
+> L'infrastructure ECOCERT dispose également d'une autorité de certification distincte basée sur **step-ca** (`pki.ecocert4.fr`, VLAN 84). **step-ca** fournit notamment les certificats ACME des services Linux/Web ; **AD CS** prend en charge l'infrastructure Windows, LDAPS et l'inscription automatique Active Directory, et a délivré les certificats HTTPS de GLPI et du portail Stormshield le 10/12/2026. Vérifier l’autorité prévue pour chaque service avant son renouvellement.
 
 Avant de débuter le déploiement, exécuter les vérifications préliminaires sur le contrôleur de domaine ou un poste d'administration :
 
@@ -62,9 +62,9 @@ certutil -viewstore -enterprise CA
 
 3.1. **Paramétrage de l'adressage IP statique et renommage.** Depuis l'interface d'administration textuelle `sconfig` sur le serveur `ADCS` :
 1. Choisir l'option **8) Paramètres réseau**, sélectionner l'adaptateur réseau principal et configurer l'adresse IP statique :
-   - Adresse IP : `172.16.54.3`
+   - Adresse IP : `10.0.84.2`
    - Masque de sous-réseau : `255.255.255.0`
-   - Passerelle par défaut : `172.16.54.253`
+   - Passerelle par défaut : `10.0.84.254`
    - Serveur DNS préféré : `172.16.54.1` (Contrôleur de domaine `ADECOCERT`). Laisser le DNS secondaire vide.
 2. Revenir au menu principal, sélectionner l'option **2) Nom de l'ordinateur**, saisir `ADCS`, puis valider le redémarrage immédiat.
 

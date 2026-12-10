@@ -4,6 +4,9 @@ description: Intégration d'une architecture LDAPS (AD CS Core) sur un domaine e
 
 # Déploiement et intégration LDAPS entre Active Directory (Windows Server 2025) et GLPI
 
+> [!warning] "Variante d’architecture — à ne pas cumuler"
+> Cette page décrit une variante historique (serveur dédié Core), pas une étape supplémentaire à appliquer à l’installation actuelle. L’autorité ECOCERT-CA existante est sur `adcs.local.ecocert4.fr` (`10.0.84.2`). Ne créez pas de seconde autorité et ne réinstallez pas AD CS en suivant cette page sans avoir validé le besoin. Pour l’environnement actuel, consulter [Installation AD CS](../../adcs/installation-adcs.md) et [Configuration AD CS](../../adcs/configuration-adcs-services.md).
+
 ![Bannière ECOCERT](https://ecocert.bts.loutik.fr/assets/banniere_ecocert.png)
 
 ---

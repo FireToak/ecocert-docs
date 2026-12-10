@@ -31,7 +31,7 @@ description: Configuration, déploiement des modèles de certificats et intégra
 <a id="2-contexte-et-perimetre-applicatif"></a>
 ## 2. Contexte et périmètre applicatif
 
-L'autorité de certification d'entreprise **AD CS** (`ECOCERT-CA`) hébergée sur `ADCS` (`172.16.54.3`) fournit l'infrastructure à clés publiques (PKI) interne pour l'écosystème Windows et l'authentification sécurisée des services d'infrastructure.
+L'autorité de certification d'entreprise **AD CS** (`ECOCERT-CA`) hébergée sur `ADCS` (`10.0.84.2`) fournit l'infrastructure à clés publiques (PKI) interne pour l'écosystème Windows et l'authentification sécurisée des services d'infrastructure.
 
 Elle a pour rôles prioritaires :
 1. La délivrance du certificat serveur **LDAPS (TCP 636)** pour le contrôleur de domaine `ADECOCERT`.
@@ -47,7 +47,7 @@ Elle a pour rôles prioritaires :
 | **Parc Postes et Serveurs** | Machines clientes | Inscription automatique d'un certificat d'ordinateur pour l'authentification réseau |
 
 > [!important] "Séparation des autorités PKI"
-> Les services Web et Linux nécessitant une délivrance automatisée ACME (reverse-proxy, BIND9, Step-CA) demeurent rattachés à la PKI **step-ca** (`pki.ecocert4.fr`). L'autorité AD CS est strictement dédiée au domaine Active Directory et aux services d'authentification associés.
+> La PKI **step-ca** (`pki.ecocert4.fr`) et l’autorité **AD CS** `ECOCERT-CA` sont distinctes. Step-ca fournit notamment les certificats ACME des services Linux/Web ; AD CS sert l’Active Directory et a aussi délivré les certificats HTTPS dédiés de `glpi.ecocert4.fr` et `stormshield.ecocert4.fr`. Déterminer l’autorité utilisée service par service avant toute modification ou renouvellement.
 
 <a id="3-validation-de-la-chaine-de-certification-et-de-la-revocation"></a>
 ## 3. Validation de la chaîne de certification et de la révocation
@@ -74,7 +74,7 @@ certutil -store Root
 Depuis ADECOCERT, installer `RSAT-ADCS`, ouvrir `certsrv.msc`, puis utiliser **Rediriger l’autorité de certification > Un autre ordinateur** et sélectionner `adcs.local.ecocert4.fr\ECOCERT-CA`. Sur le serveur `ADCS` ou via cette console distante :
 1. Ouvrir la console **Autorité de certification** (`certsrv.msc`).
 2. Vérifier les modèles déjà publiés ; si le modèle requis est absent, faire un clic droit sur **Modèles de certificats** > **Nouveau** > **Modèle de certificat à délivrer**.
-3. Sélectionner le modèle **Authentification Kerberos** (*Kerberos Authentication*) ou **Contrôleur de domaine** (*Domain Controller*).
+3. Sélectionner le modèle **Contrôleur de domaine** (*Domain Controller*).
 4. Ce modèle contient l'utilisation de clé améliorée (EKU) **Authentification du serveur** (`1.3.6.1.5.5.7.3.1`) et inscrit automatiquement le FQDN `adecocert.local.ecocert4.fr` dans le nom alternatif de sujet (*Subject Alternative Name - SAN*).
 
 4.2. **Inscription du certificat sur ADECOCERT.**

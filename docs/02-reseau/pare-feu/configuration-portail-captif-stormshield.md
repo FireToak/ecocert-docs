@@ -12,7 +12,7 @@ description: Configuration et déploiement du portail captif visiteurs sur pare-
 >
 > - **Auteur :** Amine KADA
 > - **Date :** 16/11/2026
-> - **Dernière mise à jour :** 30/11/2026
+> - **Dernière mise à jour :** 10/12/2026
 > - **Domaine :** Réseau / Pare-feu
 > - **Équipement cible :** Stormshield Network Security (SNS v4.8.15)
 
@@ -46,7 +46,7 @@ Afin de sécuriser l'accès à Internet et de satisfaire aux obligations légale
 > [!info] "État d'avancement du déploiement (30/11/2026)"
 > - **Raccordement LDAPS (Validé) :** L'autorité racine `ECOCERT-CA` est importée sur SNS 4.8.15 et la liaison LDAPS (TCP 636) est opérationnelle avec le contrôleur `ADECOCERT` (validée avec le compte `Administrateur` au format de DN relatif `CN=Administrateur,CN=Users`).
 > - **Isolation VLAN 81 sur `ec-sw-c1` (Validé) :** L'ACL `ACL_WIFI_VISITEURS_IN` est appliquée en entrée sur `Vlan81` (avec autorisation DNS vers `172.16.54.1` et `172.16.54.51` et blocage vérifié des réseaux RFC 1918).
-> - **Étapes suivantes à finaliser et recetter :** Bascule vers le compte de service dédié `svc-stormshield-ldap`, paramétrage du profil de portail captif, règles de filtrage Stormshield et exécution des tests clients restants.
+> - **Mise à jour du 10/12/2026 :** portail ouvert automatiquement et authentification réussie ; le certificat `stormshield.ecocert4.fr` est importé et la redirection par nom observée. La confiance de `ECOCERT-CA` sur le Mac et la recette complète après changement restent à traiter. Finaliser et recetter la bascule vers `svc-stormshield-ldap`, le profil du portail captif, les règles de filtrage Stormshield et les tests clients restants.
 
 <a id="3-controles-prealables-et-matrice-dadressage"></a>
 ## 3. Contrôles préalables et matrice d'adressage
@@ -204,7 +204,7 @@ Autoriser les flux minimaux nécessaires avant toute identification :
 
 6.2. **Règle d'interception et détection captive native (CNA / OS) :**
 - Configurer une règle avec l'action **Authentifier** (*Action = Authenticate*) pour le trafic issu de `192.168.4.96/27` vers `Internet_Any` sur le port **HTTP (TCP 80)**.
-- Lorsqu'un terminal (Apple CNA, Android CaptivePortalLogin, Windows NCSI) se connecte au Wi-Fi, il émet automatiquement une requête HTTP en clair sur le port 80 (ex. `http://neverssl.com`, `http://captive.apple.com`). Stormshield intercepte cette requête et renvoie un code **`302 Moved Temporarily`** redirigeant l'utilisateur vers `https://192.168.14.254/auth`.
+- Lorsqu'un terminal (Apple CNA, Android CaptivePortalLogin, Windows NCSI) se connecte au Wi-Fi, il émet automatiquement une requête HTTP en clair sur le port 80 (ex. `http://neverssl.com`, `http://captive.apple.com`). Stormshield intercepte cette requête et renvoie un code **`302 Moved Temporarily`** redirigeant l'utilisateur vers `https://stormshield.ecocert4.fr/auth`.
 
 6.3. **Règle d'autorisation post-authentification et NAT :**
 - Autoriser les flux Web (HTTP 80, HTTPS 443) pour les utilisateurs authentifiés appartenant au groupe `GG_Visiteurs`.
@@ -228,7 +228,7 @@ sequenceDiagram
     Visiteur->>SW: Requête DHCP (relayée vers DHCPECOCERT)
     SW-->>Visiteur: Attribution IP dynamique (ex. 192.168.4.100/27)
     Visiteur->>FW: Requête HTTP port 80 (détection captive / navigation)
-    FW-->>Visiteur: Redirection HTTP 302 vers https://192.168.14.254/auth
+    FW-->>Visiteur: Redirection HTTP 302 vers https://stormshield.ecocert4.fr/auth
     Visiteur->>FW: Saisie des identifiants visiteur (POST HTTPS)
     FW->>DC: Requête LDAP Bind sécurisée (TCP 636 LDAPS)
     DC-->>FW: Authentification validée (Membre GG_Visiteurs)
@@ -236,6 +236,8 @@ sequenceDiagram
     Visiteur->>FW: Flux Web Internet autorisés (NAT et journalisation)
 ```
 
+> [!warning] "Mise à jour de la recette"
+> La grille historique ci-dessous reflète l’état documenté lors de sa rédaction. Pour le certificat et la redirection du 10/12/2026, utiliser la [recette complémentaire](recettes/recette-certificat-portail-visiteurs.md), qui distingue les tests observés et ceux restant à réaliser.
 ### Grille d'évaluation de conformité
 
 | Réf. | Point de contrôle | Condition de test | Résultat attendu | Statut |

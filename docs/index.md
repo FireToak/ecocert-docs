@@ -10,6 +10,8 @@ ECOCERT est un organisme indépendant spécialisé dans la certification de prat
 
 ## 2. 🗺️ Navigation
 
+Pour suivre les procédures dans l’ordre des dépendances et retrouver les recettes associées, consulter le [plan de lecture de la documentation](plan-lecture.md).
+
 L'arborescence de la documentation repose sur une logique de classement structurée : on identifie d'abord le système d'exploitation hébergeant le service, puis le nom de l'outil concerné, et enfin les fichiers Markdown correspondants aux procédures. Un dossier racine indépendant regroupe toutes les ressources d'architecture réseau.
 
 ```text
