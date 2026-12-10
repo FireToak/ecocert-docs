@@ -38,6 +38,13 @@ object-group network RFC1918
  172.16.0.0 255.240.0.0
  192.168.0.0 255.255.0.0
 !
+object-group network MACHINES_PKI_WINDOWS
+ host 10.0.84.2
+!
+object-group network MACHINES_AD_WINDOWS
+ host 172.16.54.1
+!
+!
 username dreamlike privilege 15 secret 9 $9$VPGBg9zgl6QAXE$.zJsH.FJLUZ7Zsww3v5DQerCIMAND/Bz7sMCF9zZrY6
 !
 !
@@ -203,7 +210,7 @@ interface Vlan84
 interface Vlan85
  description BASTION
  ip address 10.0.85.254 255.255.255.0
- ip access-group ACL-VLAN85-IN in
+ ip access-group ACL-VLAN85-BASTION-IN in
 !
 !
 ip forward-protocol nd
@@ -216,17 +223,27 @@ ip ssh version 2
 !
 !
 ip access-list extended ACL-VLAN85-BASTION-IN
- 10 remark [ RETOUR SESSIONS TCP ETABLIES ]
+ remark [ RETOUR SESSIONS TCP ETABLIES ]
  10 permit tcp 10.0.85.0 0.0.0.255 any established
- 20 remark [ ACCES SERVEURS PKI (HTTP / HTTPS) ]
- 20 permit tcp 10.0.85.0 0.0.0.255 10.0.84.0 0.0.0.255 eq www
+ remark [ ACCES SERVEURS PKI (HTTP / HTTPS) ]
+ 20 permit tcp 10.0.85.0 0.0.0.255 10.0.84.0 0.0.0.255 eq 80
  30 permit tcp 10.0.85.0 0.0.0.255 10.0.84.0 0.0.0.255 eq 443
- 40 remark [ ACCES SERVEURS DNS ]
+ remark [ ACCES SERVEURS DNS ]
  40 permit udp 10.0.85.0 0.0.0.255 172.16.54.0 0.0.0.255 eq domain
- 50 remark [ BLOQUER RESEAUX PRIVES (Isolation Inter-VLAN) ]
- 50 deny   ip 10.0.85.0 0.0.0.255 object-group RFC1918
- 60 remark [ ACCES INTERNET ]
- 60 permit ip 10.0.85.0 0.0.0.255 any
+ remark [ ACCES RDP VERS ZONE PRODUCTION ]
+ 50 permit tcp 10.0.85.0 0.0.0.255 172.16.54.0 0.0.0.255 eq 3389
+ 51 permit udp 10.0.85.0 0.0.0.255 172.16.54.0 0.0.0.255 eq 3389
+ remark [ ACCES RDP VERS PKI WINDOWS ]
+ 60 permit tcp 10.0.85.0 0.0.0.255 object-group MACHINES_PKI_WINDOWS eq 3389
+ 61 permit udp 10.0.85.0 0.0.0.255 object-group MACHINES_PKI_WINDOWS eq 3389
+ 62 permit udp 10.0.85.0 0.0.0.255 object-group MACHINES_AD_WINDOWS eq 636
+ 63 permit tcp 10.0.85.0 0.0.0.255 object-group MACHINES_AD_WINDOWS eq 636
+ remark [ BLOQUER RESEAUX PRIVES (Isolation Inter-VLAN) ]
+ 80 deny ip 10.0.85.0 0.0.0.255 object-group RFC1918
+ remark [ ACCES INTERNET ]
+ 90 permit ip 10.0.85.0 0.0.0.255 any
+!
+!
 ip access-list extended ACL_WIFI_VISITEURS_IN
  10 remark DHCP - demande initiale des clients
  10 permit udp any eq bootpc any eq bootps
