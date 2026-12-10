@@ -11,7 +11,7 @@ description: Procédure d'enrôlement de serveurs Windows Active Directory avec 
 > [!note] "Informations"
 >
 > - **Auteur :** Louis MEDO
-> - **Date :** 09/12/2026
+> - **Date :** 10/12/2026
 > - **Domaine :** Debian
 
 ---
@@ -59,7 +59,7 @@ sudo tctl auth export --type=windows > teleport.cer
 
 ```powershell title="ADDS - Création du compte de service"
 $Password = ConvertTo-SecureString "MotDePasseComplexe!2026" -AsPlainText -Force
-New-ADUser -Name "svc-teleport" -SamAccountName "svc-teleport" -AccountPassword $Password -Enabled $true -PasswordNeverExpires $true -CannotChangePassword $true
+New-ADUser -Name "svc-teleport" -SamAccountName "svc-teleport" -AccountPassword $Password -Enabled$true -PasswordNeverExpires $true -CannotChangePassword$true
 Get-ADUser -Identity "svc-teleport" | Select-Object SID
 ```
 
@@ -80,40 +80,62 @@ certutil -pulse
 - `NTAuthCA` : Autorise les certificats émis par Teleport à être utilisés pour l'authentification par carte à puce (Smart Card).
 - `certutil -pulse` : Force la récupération immédiate des certificats depuis LDAP sans attendre le cycle de réplication.
 
-4.3. **Configurer les stratégies de groupe (GPO).** Créez et liez deux GPO depuis la console *Gestion des stratégies de groupe* (`gpmc.msc`) :
+4.3. **Autoriser `svc-teleport` à publier la CRL dans l'AD.** Teleport génère des certificats éphémères dont Windows vérifie la liste de révocation (CRL) dans l'annuaire. Sans droits sur le conteneur `CDP`, l'authentification par carte à puce échoue.
 
-- **GPO 1 — Durcissement du compte de service :** Dans *Configuration ordinateur > Stratégies > Paramètres Windows > Paramètres de sécurité > Stratégies locales > Attribution des droits utilisateur*, ajoutez `svc-teleport` aux stratégies *Refuser l'ouverture de session locale* et *Refuser l'ouverture de session par les services Bureau à distance*.
+1. Sur le contrôleur de domaine (ADDS), ouvrez **Modification ADSI** en exécutant `adsiedit.msc`.
+2. Faites un clic droit sur **Modification ADSI** > **Connexion...**, sélectionnez le contexte de nommage connu **Configuration**, puis validez par **OK**.
+3. Déroulez l'arborescence : `CN=Configuration,DC=...` > `CN=Services` > `CN=Public Key Services` > **`CN=CDP`**.
+4. Faites un clic droit sur **`CN=CDP`** > **Propriétés** > onglet **Sécurité** > **Avancé**.
+5. Cliquez sur **Ajouter**, sélectionnez le principal **`svc-teleport`**, choisissez **S'applique à : Cet objet et tous les objets descendants**, puis cochez **Contrôle total**.
+6. Validez toutes les fenêtres par **OK**.
+
+4.4. **Configurer les stratégies de groupe (GPO).** Créez et liez deux GPO depuis la console *Gestion des stratégies de groupe* (`gpmc.msc`) :
+
+- **GPO 1 — Durcissement du compte de service :**
+  - Dans *Configuration ordinateur > Stratégies > Paramètres Windows > Paramètres de sécurité > Stratégies locales > Attribution des droits utilisateur*, ajoutez `svc-teleport` aux stratégies *Refuser l'ouverture de session locale* et *Refuser l'ouverture de session par les services Bureau à distance*.
 
 ![Durcissement du compte de service](./assets/integration-windows-teleport/01-durcissement-compte-service.png)
 
-- **GPO 2 — Accès RDP et Smart Card :**
-  - Activez les connexions Bureau à distance (*Modèles d'administration > Composants Windows > Services Bureau à distance > Hôte de session Bureau à distance > Connexions > Autoriser les utilisateurs à se connecter à distance*).
-  - Autorisez le port TCP `3389` dans le pare-feu Windows Defender (règle entrante restreinte à l'IP du bastion Teleport) : *Configuration ordinateur > Stratégies > Paramètres Windows > Paramètres de sécurité > Pare-feu Windows Defender avec fonctions avancées de sécurité > Règles de trafic entrant*.
-  - Déployez `teleport.cer` dans *Configuration ordinateur > Stratégies > Paramètres Windows > Paramètres de sécurité > Stratégies de clé publique > Autorités de certification racines de confiance*.
+- **GPO 2 — Accès RDP, Smart Card et RemoteFX :**
+  - **Accès RDP :** Activez *Configuration ordinateur > Stratégies > Modèles d'administration > Composants Windows > Services Bureau à distance > Hôte de session Bureau à distance > Connexions > Autoriser les utilisateurs à se connecter à distance*.
+  - **Désactivation NLA (CredSSP) :** Désactivez *Configuration ordinateur > Stratégies > Modèles d'administration > Composants Windows > Services Bureau à distance > Hôte de session Bureau à distance > Sécurité > Exiger l'authentification des utilisateurs pour les connexions à distance en utilisant l'authentification au niveau du réseau*.
+  - **Pare-feu Windows :** Autorisez le port TCP `3389` (règle entrante restreinte à l'IP du bastion Teleport) dans *Configuration ordinateur > Stratégies > Paramètres Windows > Paramètres de sécurité > Pare-feu Windows Defender avec fonctions avancées de sécurité > Règles de trafic entrant*.
+  - **Autorité de certification :** Déployez `teleport.cer` dans *Configuration ordinateur > Stratégies > Paramètres Windows > Paramètres de sécurité > Stratégies de clé publique > Autorités de certification racines de confiance*.
+  - **Service Carte à puce (Smart Card) :** Dans *Configuration ordinateur > Stratégies > Paramètres Windows > Paramètres de sécurité > Services système*, double-cliquez sur **Carte à puce** (*Smart Card*), cochez **Définir ce paramètre de stratégie**, sélectionnez **Automatique**, puis validez par **OK**.
+  - **Codec RemoteFX :**
+    1. Dans *Configuration ordinateur > Stratégies > Modèles d'administration > Composants Windows > Services Bureau à distance > Hôte de session Bureau à distance > Environnement de session à distance > RemoteFX pour Windows Server 2008 R2*, activez **Configurer RemoteFX** (*Configure RemoteFX*).
+    2. Dans *Environnement de session à distance*, activez **Activer l'encodage RemoteFX pour les clients RemoteFX conçus pour Windows Server 2008 R2 SP1** (*Enable RemoteFX encoding for RemoteFX clients designed for Windows Server 2008 R2 SP1*).
+    3. Dans *Environnement de session à distance*, activez **Limiter l'intensité de couleur maximale** (*Limit maximum color depth*) et sélectionnez **32 bits**.
+
+4.5. **Forcer l'application des GPO sur les hôtes cibles.** Exécutez cette commande PowerShell sur les serveurs Windows concernés.
+
+```powershell title="Serveurs Windows - Mise à jour GPO"
+gpupdate.exe /force
+```
+
+- `gpupdate.exe /force` : Réapplique immédiatement l'ensemble des stratégies de groupe sans attendre le cycle de rafraîchissement AD.
 
 ## 5. Exportation du certificat de l'autorité ADCS
 
 > [!note] Serveur cible
-> Cette étape doit impérativement être exécutée sur le **serveur hébergeant le rôle ADCS** (et non sur le serveur ADDS).
+> Cette commande peut être exécutée directement depuis le contrôleur de domaine (ADDS) en ciblant l'autorité ADCS distante via l'option `-config -`, ou localement sur le serveur ADCS.
 
 5.1. **Exporter le certificat racine ADCS au format PEM.** Ce certificat permet au bastion Teleport de valider la connexion TLS (LDAPS) vers le contrôleur de domaine.
 
-```powershell title="Serveur ADCS - Export du certificat CA"
+```powershell title="Export du certificat CA ADCS"
 $WindowsDERFile = "$env:TEMP\windows.der"
 $WindowsPEMFile = "$env:TEMP\windows.pem"
 certutil -config - "-ca.cert" $WindowsDERFile
-certutil -encode $WindowsDERFile $WindowsPEMFile
+certutil -encode $WindowsDERFile$WindowsPEMFile
 Get-Content $WindowsPEMFile
 ```
 
-* `-config -` : Ouvre une fenêtre graphique listant les autorités de certification (ADCS) publiées dans l'Active Directory ; sélectionne la tienne et valide.
-* `"-ca.cert"` : Télécharge le certificat de la CA sélectionnée au format binaire DER.
-* `-encode` : Convertit le fichier DER en format texte Base64 (PEM).
-* `Get-Content` : Affiche le contenu du certificat dans le terminal.
+- `-config -` : Ouvre une fenêtre graphique listant les autorités de certification (ADCS) publiées dans l'Active Directory afin de sélectionner celle à exporter.
+- `"-ca.cert"` : Télécharge le certificat de la CA sélectionnée au format binaire DER (les guillemets sont requis sous PowerShell).
+- `-encode` : Convertit le fichier DER en format texte Base64 (PEM).
+- `Get-Content` : Affiche le contenu du certificat dans le terminal.
 
 ## 6. Configuration du Windows Desktop Service sur Debian
-
-6.1. **Enregistrer le certificat ADCS sur le bastion.** Créez le fichier contenant le certificat PEM récupéré à l'étape précédente.
 
 6.1. **Installer le certificat ADCS dans le magasin de confiance Debian.** Enregistrez le certificat PEM récupéré à l'étape précédente avec l'extension `.crt`, puis mettez à jour les certificats système afin que Teleport fasse confiance à l'autorité ADCS pour le flux LDAPS.
 
@@ -131,7 +153,7 @@ sudo update-ca-certificates
 
 6.2. **Configurer le service dans `/etc/teleport.yaml`.** Ajoutez le bloc `windows_desktop_service` sans écraser les sections existantes (`auth_service`, `proxy_service`, `ssh_service`).
 
-```yaml title="/etc/teleport.yaml" hl_lines="1 6-11"
+```yaml title="/etc/teleport.yaml" hl_lines="1 5-8"
 windows_desktop_service:
   enabled: yes
   listen_addr: 0.0.0.0:3028
@@ -150,33 +172,23 @@ windows_desktop_service:
 - `sid` : Identifiant de sécurité du compte `svc-teleport` récupéré à l'étape 4.1.
 - `base_dn: "*"` : Active la découverte automatique de l'ensemble des machines Windows de l'annuaire.
 
-6.3. **Redémarrer Teleport et vérifier la découverte.** Appliquez la configuration et contrôlez les journaux système.
+6.3. **Redémarrer Teleport et vérifier la découverte ainsi que la publication CRL.** Appliquez la configuration et contrôlez les journaux système.
 
-```bash title="Bastion Debian - Redémarrage et logs"
+```bash title="Bastion Debian - Redémarrage et vérification des logs"
 sudo systemctl restart teleport
 sudo journalctl -u teleport -n 50 --no-pager
+sudo journalctl -u teleport -n 100 --no-pager | grep -iE "crl|ldap|insufficient"
 ```
 
 - `systemctl restart teleport` : Recharge le démon Teleport avec le nouveau service Windows Desktop.
 - `journalctl -u teleport -n 50` : Affiche les 50 dernières lignes de logs pour confirmer la connexion LDAPS et l'enregistrement des hôtes Windows.
+- `grep -iE "crl|ldap|insufficient"` : Vérifie l'absence d'erreur `Insufficient Access Rights` lors de la publication de la CRL (un sous-conteneur `CN=Teleport` doit apparaître dans `CN=CDP` après actualisation dans `adsiedit.msc`).
 
 ## 7. Configuration RBAC et validation
 
 7.1. **Créer un rôle RBAC pour l'accès Windows.** Définissez un manifeste YAML limitant l'accès à une Unité d'Organisation (OU) spécifique selon le principe du moindre privilège.
 
-```yaml title="/etc/teleport/windows-desktop-admins.yaml"
-kind: role
-version: v8
-metadata:
-  name: grp-admin-windows-prd
-spec:
-  allow:
-    windows_desktop_labels:
-      teleport.dev/ou: OU=Serveurs,OU=Ecocert,DC=local,DC=ecocert4,DC=fr
-    windows_desktop_logins:
-    - Administrateur
-    - '{{internal.windows_logins}}'
-```
+**Exemple de configuration : [grp-admin-windows-prd.yaml](./assets/creation-groupe-teleport/grp-admin-windows-prd.yaml)**
 
 - `windows_desktop_labels` : Filtre les machines autorisées via le label automatique `teleport.dev/ou`.
 - `windows_desktop_logins` : Liste les comptes Windows autorisés à ouvrir une session RDP (incluant la variable dynamique liée à l'utilisateur Teleport).
@@ -184,13 +196,18 @@ spec:
 7.2. **Appliquer le rôle dans le cluster.**
 
 ```bash title="Bastion Debian - Création du rôle"
-sudo tctl create -f /etc/teleport/windows-desktop-admins.yaml
+sudo tctl create -f /etc/teleport/grp-admin-windows-prd.yaml --force
 ```
 
-- `tctl create -f` : Importe la définition du rôle dans le backend Teleport (ajoutez `-f` avec `--force` pour mettre à jour un rôle existant).
+- `tctl create -f` : Importe la définition du rôle dans le backend Teleport.
+- `--force` : Met à jour le rôle s'il existe déjà dans le cluster.
 
 7.3. **Attribuer le rôle et tester la connexion.**
 
-1. Dans l'interface Web Teleport, accédez à **Management > Users**, éditez votre utilisateur et associez-lui le rôle `windows-desktop-admins`.
+1. Dans l'interface Web Teleport, accédez à **Management > Users**, éditez votre utilisateur et associez-lui le rôle `grp-admin-windows-prd` ainsi que le **User Traits** : `windows_logins`:`louis.medo`.
+
+![Configuration utilisateur](./assets/integration-windows-teleport/02-configuration-utilisateur.png)
+
 2. Déconnectez-vous puis reconnectez-vous pour régénérer votre certificat de session.
-3. Dans **Resources > Desktops**, cliquez sur **Connect** face à un serveur Windows découvert et sélectionnez le compte autorisé (`admin.t0`). La session RDP s'ouvre automatiquement sans saisie de mot de passe.
+
+3. Dans **Resources > Desktops**, cliquez sur **Connect** face à un serveur Windows découvert et sélectionnez le compte autorisé (`Administrateur` ou votre compte AD). La session RDP s'ouvre automatiquement sans saisie de mot de passe.
