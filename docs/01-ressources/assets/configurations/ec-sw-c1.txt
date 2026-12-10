@@ -24,6 +24,14 @@ ip routing
 no ip domain lookup
 ip domain name local.ecocert4.fr
 !
+vrf definition Mgmt-vrf
+ !
+ address-family ipv4
+ exit-address-family
+ !
+ address-family ipv6
+ exit-address-family
+!
 !
 !         
 login on-success log
