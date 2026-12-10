@@ -1,0 +1,18 @@
+kind: role
+version: v8
+metadata:
+  name: grp-admin-debian-prd
+spec:
+  options:
+    create_host_user: true
+    create_host_user_mode: drop
+  allow:
+    logins:
+      - "{{internal.logins}}"
+    host_groups:
+      - "sudo"
+    host_sudoers:
+      - "ALL=(ALL) NOPASSWD: ALL"
+    node_labels:
+      service: "debian"
+      environnement: "prd"

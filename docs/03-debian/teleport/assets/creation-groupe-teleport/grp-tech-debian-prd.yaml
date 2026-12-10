@@ -1,0 +1,19 @@
+kind: role
+version: v8
+metadata:
+  name: grp-tech-debian-prd
+spec:
+  options:
+    create_host_user: true
+    create_host_user_mode: drop
+  allow:
+    logins:
+      - "{{internal.logins}}"
+    host_groups:
+      - "adm"
+      - "systemd-journal"
+    host_sudoers:
+      - "ALL=(ALL) NOPASSWD: /usr/bin/systemctl, /usr/bin/journalctl"
+    node_labels:
+      service: "debian"
+      environnement: "prd"
