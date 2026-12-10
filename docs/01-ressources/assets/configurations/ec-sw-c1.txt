@@ -263,6 +263,8 @@ ip access-list extended ACL-VLAN85-BASTION-IN
  61 permit udp 10.0.85.0 0.0.0.255 object-group MACHINES_PKI_WINDOWS eq 3389
  62 permit udp 10.0.85.0 0.0.0.255 object-group MACHINES_AD_WINDOWS eq 636
  63 permit tcp 10.0.85.0 0.0.0.255 object-group MACHINES_AD_WINDOWS eq 636
+ remark [ ACCES KERBEROS VERS AD ]
+ 70 permit tcp 10.0.85.0 0.0.0.255 object-group MACHINES_AD_WINDOWS eq 88
  remark [ BLOQUER RESEAUX PRIVES (Isolation Inter-VLAN) ]
  80 deny ip 10.0.85.0 0.0.0.255 object-group RFC1918
  remark [ ACCES INTERNET ]
