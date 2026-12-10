@@ -267,6 +267,8 @@ Extended IP access list ACL-VLAN85-BASTION-IN
     51 permit udp 10.0.85.0 0.0.0.255 172.16.54.0 0.0.0.255 eq 3389 (X matches)
     60 permit tcp 10.0.85.0 0.0.0.255 object-group MACHINES_PKI_WINDOWS eq 3389 (X matches)
     61 permit udp 10.0.85.0 0.0.0.255 object-group MACHINES_PKI_WINDOWS eq 3389 (X matches)
+    62 permit udp 10.0.85.0 0.0.0.255 object-group MACHINES_AD_WINDOWS eq 636 (X matches)
+    63 permit tcp 10.0.85.0 0.0.0.255 object-group MACHINES_AD_WINDOWS eq 636 (X matches)
     80 deny ip 10.0.85.0 0.0.0.255 object-group RFC1918 (X matches)
     90 permit ip 10.0.85.0 0.0.0.255 any (X matches)
 ```
