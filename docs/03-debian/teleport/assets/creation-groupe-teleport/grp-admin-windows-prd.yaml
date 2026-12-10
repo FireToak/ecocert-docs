@@ -5,8 +5,10 @@ metadata:
 spec:
   allow:
     windows_desktop_labels:
-      teleport.dev/ou: 
+      teleport.dev/ou:
       - OU=Serveurs,OU=Ecocert,DC=local,DC=ecocert4,DC=fr
       - OU=Domain Controllers,DC=local,DC=ecocert4,DC=fr
+      service: "windows"
+      environnement: "prd"
     windows_desktop_logins:
     - '{{internal.windows_logins}}'
