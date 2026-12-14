@@ -113,7 +113,18 @@ La documentation TrueNAS se trouve actuellement sous `03-debian/nas` ; il s'agit
 1. [Installation WDS et MDT](04-windows/mdt/installation-mdt-wds.md) → [configuration du déploiement PXE](04-windows/mdt/configuration-mdt-wds.md).
 2. [Recette de déploiement](04-windows/mdt/fiche-recette-mdt-wds.md) — tester l'amorçage, l'installation et l'intégration au domaine.
 
-## 8. Wi-Fi et portail captif visiteurs
+## 8. Wi-Fi, authentification 802.1X et portail captif visiteurs
+
+### Wi-Fi 802.1X — SP7
+
+Suivre les missions dans l’ordre : NPS/Active Directory, raccordement UniFi, puis sécurisation et journaux. Chaque mission possède sa configuration et sa recette.
+
+1. [Index des missions RADIUS](04-windows/index.md).
+2. Mission 1 : [configuration NPS](04-windows/radius/mission-1-nps/configuration-nps.md) → [recette NPS](04-windows/radius/mission-1-nps/recette-nps.md).
+3. Mission 2 : [configuration Wi-Fi UniFi 802.1X](04-windows/radius/mission-2-wifi-8021x/configuration-unifi-8021x.md) → [recette Wi-Fi](04-windows/radius/mission-2-wifi-8021x/recette-wifi-8021x.md).
+4. Mission 3 : [sécurisation et journalisation](04-windows/radius/mission-3-securisation-journalisation/configuration-securisation.md) → [recette sécurité et journaux](04-windows/radius/mission-3-securisation-journalisation/recette-securisation.md).
+
+### Portail captif visiteurs
 
 Ce parcours s'appuie sur le réseau, le DHCP, le DNS, Active Directory et l'autorité AD CS.
 

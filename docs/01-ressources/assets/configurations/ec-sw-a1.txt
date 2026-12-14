@@ -9,349 +9,149 @@ hostname ec-sw-a1
 boot-start-marker
 boot-end-marker
 !
-!
 username dreamlike privilege 15 secret 5 $1$NDup$o6dq18cUXzY9d6BqZnk4c.
 !
-!
 no aaa new-model
-!
-!
 no ip domain-lookup
 ip domain-name local.ecocert4.fr
 !
-!
-!
-!
-!
-!
-!
 spanning-tree mode rapid-pvst
 spanning-tree extend system-id
-!
 vlan internal allocation policy ascending
 !
 ip ssh time-out 60
+ip ssh version 2
 !
-interface FastEthernet0/1
+! --- Ports ADMINISTRATION ---
+interface range FastEthernet0/1-6
  description ADMINISTRATION
+ switchport mode access
  switchport access vlan 11
- switchport mode access
  exit
 !
-interface FastEthernet0/2
- description ADMINISTRATION
- switchport access vlan 11
- switchport mode access
- exit
-!
-interface FastEthernet0/3
- description ADMINISTRATION
- switchport access vlan 11
- switchport mode access
- exit
-!
-interface FastEthernet0/4
- description ADMINISTRATION
- switchport access vlan 11
- switchport mode access
- exit
-!
-interface FastEthernet0/5
- description ADMINISTRATION
- switchport access vlan 11
- switchport mode access
- exit
-!
-interface FastEthernet0/6
- description ADMINISTRATION
- switchport access vlan 11
- switchport mode access
- exit
-!
-interface FastEthernet0/7
+! --- Ports CERTIFICATION ---
+interface range FastEthernet0/7-12
  description CERTIFICATION
+ switchport mode access
  switchport access vlan 21
- switchport mode access
  exit
 !
-interface FastEthernet0/8
- description CERTIFICATION
- switchport access vlan 21
- switchport mode access
- exit
-!
-interface FastEthernet0/9
- description CERTIFICATION
- switchport access vlan 21
- switchport mode access
- exit
-!
-interface FastEthernet0/10
- description CERTIFICATION
- switchport access vlan 21
- switchport mode access
- exit
-!
-interface FastEthernet0/11
- description CERTIFICATION
- switchport access vlan 21
- switchport mode access
- exit
-!
-interface FastEthernet0/12
- description CERTIFICATION
- switchport access vlan 21
- switchport mode access
- exit
-!
-interface FastEthernet0/13
+! --- Ports WIFI VISITEURS ---
+interface range FastEthernet0/13-18
  description WIFI-VISITEURS
+ switchport mode access
  switchport access vlan 81
- switchport mode access
  exit
 !
-interface FastEthernet0/14
- description WIFI-VISITEURS
- switchport access vlan 81
- switchport mode access
- exit
-!
-interface FastEthernet0/15
- description WIFI-VISITEURS
- switchport access vlan 81
- switchport mode access
- exit
-!
-interface FastEthernet0/16
- description WIFI-VISITEURS
- switchport access vlan 81
- switchport mode access
- exit
-!
-interface FastEthernet0/17
- description WIFI-VISITEURS
- switchport access vlan 81
- switchport mode access
- exit
-!
-interface FastEthernet0/18
- description WIFI-VISITEURS
- switchport access vlan 81
- switchport mode access
- exit
-!
-interface FastEthernet0/19
+! --- Ports CONSEIL TECH ---
+interface range FastEthernet0/19-24
  description CONSEIL TECH
+ switchport mode access
  switchport access vlan 61
- switchport mode access
  exit
 !
-interface FastEthernet0/20
- description CONSEIL TECH
- switchport access vlan 61
- switchport mode access
- exit
-!
-interface FastEthernet0/21
- description CONSEIL TECH
- switchport access vlan 61
- switchport mode access
- exit
-!
-interface FastEthernet0/22
- description CONSEIL TECH
- switchport access vlan 61
- switchport mode access
- exit
-!
-interface FastEthernet0/23
- description CONSEIL TECH
- switchport access vlan 61
- switchport mode access
- exit
-!
-interface FastEthernet0/24
- description CONSEIL TECH
- switchport access vlan 61
- switchport mode access
- exit
-!
-interface FastEthernet0/25
+! --- Ports REFERENTIELS ---
+interface range FastEthernet0/25-30
  description REFERENTIELS
+ switchport mode access
  switchport access vlan 31
- switchport mode access
  exit
 !
-interface FastEthernet0/26
- description REFERENTIELS
- switchport access vlan 31
- switchport mode access
- exit
-!
-interface FastEthernet0/27
- description REFERENTIELS
- switchport access vlan 31
- switchport mode access
- exit
-!
-interface FastEthernet0/28
- description REFERENTIELS
- switchport access vlan 31
- switchport mode access
- exit
-!
-interface FastEthernet0/29
- description REFERENTIELS
- switchport access vlan 31
- switchport mode access
- exit
-!
-interface FastEthernet0/30
- description REFERENTIELS
- switchport access vlan 31
- switchport mode access
- exit
-!
-interface FastEthernet0/31
+! --- Ports TECHNIQUES ---
+interface range FastEthernet0/31-36
  description TECHNIQUES
+ switchport mode access
  switchport access vlan 71
- switchport mode access
  exit
 !
-interface FastEthernet0/32
- description TECHNIQUES
- switchport access vlan 71
- switchport mode access
- exit
-!
-interface FastEthernet0/33
- description TECHNIQUES
- switchport access vlan 71
- switchport mode access
- exit
-!
-interface FastEthernet0/34
- description TECHNIQUES
- switchport access vlan 71
- switchport mode access
- exit
-!
-interface FastEthernet0/35
- description TECHNIQUES
- switchport access vlan 71
- switchport mode access
- exit
-!
-interface FastEthernet0/36
- description TECHNIQUES
- switchport access vlan 71
- switchport mode access
- exit
-!
-interface FastEthernet0/37
+! --- Ports FORMA PRO ---
+interface range FastEthernet0/37-42
  description FORMA PRO
- switchport access vlan 41
  switchport mode access
+ switchport access vlan 41
  exit
 !
-interface FastEthernet0/38
- description FORMA PRO
- switchport access vlan 41
- switchport mode access
- exit
-!
-interface FastEthernet0/39
- description FORMA PRO
- switchport access vlan 41
- switchport mode access
- exit
-!
-interface FastEthernet0/40
- description FORMA PRO
- switchport access vlan 41
- switchport mode access
- exit
-!
-interface FastEthernet0/41
- description FORMA PRO
- switchport access vlan 41
- switchport mode access
- exit
-!
-interface FastEthernet0/42
- description FORMA PRO
- switchport access vlan 41
- switchport mode access
- exit
-!
-interface FastEthernet0/43
- description Activiter port - Down
+! --- Ports inutilisés ---
+interface range FastEthernet0/43-47
+ description PORT DESACTIVE
  shutdown
  exit
 !
-interface FastEthernet0/44
- description Activiter port - Down
+interface range GigabitEthernet0/1-2
+ description PORT DESACTIVE
  shutdown
  exit
 !
-interface FastEthernet0/45
- description Activiter port - Down
- shutdown
- exit
-!
-interface FastEthernet0/46
- description Activiter port - Down
- shutdown
- exit
-!
-interface FastEthernet0/47
- description Activiter port - Down
- shutdown
- exit
-!
+! --- Interconnexion vers le commutateur L3 ---
 interface FastEthernet0/48
- description INTER CO COMMUTATEUR L3
- switchport trunk allowed vlan 11,21,31,41,61,71,81
+ description INTERCO COMMUTATEUR L3
  switchport mode trunk
+ switchport trunk allowed vlan 11,21,31,41,61,71,81
  exit
 !
-interface GigabitEthernet0/1
- description Activiter port - Down
- shutdown
+! --- Interfaces VLAN ---
+vlan 11
+ name ADMINISTRATION
  exit
 !
-interface GigabitEthernet0/2
- description Activiter port - Down
- shutdown
+vlan 21
+ name CERTIFICATION
  exit
 !
+vlan 31
+ name REFERENTIELS
+ exit
+!
+vlan 41
+ name FORMA_PRO
+ exit
+!
+vlan 61
+ name CONSEIL_TECH
+ exit
+!
+vlan 71
+ name TECHNIQUES
+ exit
+!
+vlan 81
+ name WIFI_VISITEURS
+ exit
+!
+! --- Interfaces VLAN ---
 interface Vlan1
  no ip address
  no ip route-cache
+ exit
 !
 interface Vlan71
- description INTERFACE ADMINISTRATION
+ description INTERFACE TECHNIQUES
  ip address 192.168.4.205 255.255.255.240
  no ip route-cache
+ exit
 !
+! --- Administration Web ---
 ip http server
 ip http secure-server
 !
+! --- Accès console ---
 line con 0
  exec-timeout 5 0
  login local
  stopbits 1
+!
+! --- Accès SSH ---
 line vty 0 4
  exec-timeout 5 0
  login local
  transport input ssh
+!
 line vty 5 15
  exec-timeout 5 0
  login local
  transport input ssh
 !
 crypto key generate rsa general-keys modulus 2048
-ip ssh version 2
 !
 end
 !
