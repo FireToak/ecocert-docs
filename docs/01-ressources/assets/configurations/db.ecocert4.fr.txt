@@ -1,6 +1,6 @@
 $TTL 43200
 ecocert4.fr. IN SOA ns0.ecocert4.fr. postmaster.ecocert4.fr. (
-    2026111600  ; Serial
+    2026121400  ; Serial
     1D          ; Refresh
     1H          ; Retry
     1W          ; Expire
@@ -18,4 +18,18 @@ adecocert.local     IN  A   172.16.54.1
 
 ; PKI
 pki          IN  A   10.0.84.1
+adcs         IN  A   10.0.84.2
 bastion      IN  A   10.0.85.1
+
+; UNIFI
+wifi         IN  A   172.16.54.30
+ap           IN  A   172.16.54.31
+
+; STORMSHIELD
+stormshield  IN  A   192.168.14.254
+
+; NAS
+nas          IN  A   172.16.54.20
+
+; GLPI
+glpi         IN  A   172.16.54.40
