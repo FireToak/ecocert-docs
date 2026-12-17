@@ -1,5 +1,5 @@
 ---
-description: Index des procédures Windows du projet ECOCERT : préparation, Active Directory, certificats, RADIUS et déploiement.
+description: "Index des procédures Windows du projet ECOCERT : préparation, Active Directory, certificats, RADIUS et déploiement."
 ---
 
 # Documentation Windows
@@ -57,15 +57,15 @@ Installation et exploitation de l’autorité ECOCERT-CA, modèles de certificat
 Les procédures détaillées sont maintenant classées par mission :
 
 - [Mission 1 — Configuration NPS](radius/mission-1-nps/configuration-nps.md)
-- [Mission 2 — Configuration Wi-Fi UniFi 802.1X](radius/mission-2-wifi-8021x/configuration-unifi-8021x.md)
-- [Mission 3 — Sécurisation et journalisation](radius/mission-3-securisation-journalisation/configuration-securisation.md)
+- [Mission 2 — Configuration Wi-Fi UniFi 802.1X](radius/mission-2-wifi/configuration-unifi-8021x.md)
+- [Mission 3 — Sécurisation et journalisation](radius/mission-3-securisation/configuration-securisation.md)
 
 
 Les recettes détaillées sont maintenant classées par mission :
 
 - [Mission 1 — Recette NPS](radius/mission-1-nps/recette-nps.md)
-- [Mission 2 — Recette Wi-Fi UniFi 802.1X](radius/mission-2-wifi-8021x/recette-wifi-8021x.md)
-- [Mission 3 — Recette sécurité et journalisation](radius/mission-3-securisation-journalisation/recette-securisation.md)
+- [Mission 2 — Recette Wi-Fi UniFi 802.1X](radius/mission-2-wifi/recette-wifi-8021x.md)
+- [Mission 3 — Recette sécurité et journalisation](radius/mission-3-securisation/recette-securisation.md)
 
 
 ## Déploiement Windows avec WDS et MDT
