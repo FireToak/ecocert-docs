@@ -28,4 +28,4 @@
 
 ## Maquette Cisco Packet Tracer de l'infrastructure
 
-- **Fichier .pkt :** [Maquette de l'infrastructure ECOCERT (PKT)](./assets/maquettes/ecocert-maquette-infrastructure-gp4.pkt)
+- **Fichier .pkt :** [Maquette de l'infrastructure ECOCERT (PKT)](https://kdrive.infomaniak.com/app/share/831857/d98072a4-532c-457b-8e77-cbcf0c934e9a)
