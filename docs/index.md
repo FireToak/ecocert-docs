@@ -10,7 +10,7 @@ ECOCERT est un organisme indépendant spécialisé dans la certification de prat
 
 ## 2. 🗺️ Navigation
 
-Pour suivre les procédures dans l’ordre des dépendances et retrouver les recettes associées, consulter le [plan de lecture de la documentation](plan-lecture.md).
+Pour suivre les procédures dans l’ordre des dépendances et retrouver les recettes associées, consulter le [plan de lecture de la documentation](01-ressources/plan-lecture.md).
 
 L'arborescence de la documentation repose sur une logique de classement structurée : on identifie d'abord le système d'exploitation hébergeant le service, puis le nom de l'outil concerné, et enfin les fichiers Markdown correspondants aux procédures. Un dossier racine indépendant regroupe toutes les ressources d'architecture réseau.
 
@@ -172,5 +172,5 @@ git push origin feat/s0-m1-nom
 
 Ce contexte est réalisé par deux étudiants en BTS SIO.
 
-* **Louis MEDO** : [LinkedIn](https://www.linkedin.com/in/louismedo/) | [Portfolio](https://louis.loutik.fr) | [GitHub](https://github.com/FireToak) | [Mail](https://www.google.com/search?q=mailto%3Alouis.medo%40loutik.fr)
+* **Louis MEDO** : [LinkedIn](https://www.linkedin.com/in/louismedo/) | [Portfolio](https://louis.loutik.fr) | [GitHub](https://github.com/FireToak) | [Mail](mailto:louis.medo@loutik.fr)
 * **Amine Kada** : [GitHub](https://github.com/IT-Amine)
